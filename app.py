@@ -13,16 +13,67 @@ def home():
 @app.route("/api/chat", methods=["POST"])
 def chat():
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
+
+    if not isinstance(data, dict):
+        return jsonify({
+            "error": "Invalid request."
+        }), 400
+
     user_message = data.get("message", "")
 
+    # Validate message
+
     if not isinstance(user_message, str):
-        return jsonify({"error": "Invalid message"}), 400
+        return jsonify({
+            "error": "Message must be text."
+        }), 400
+
+    user_message = user_message.strip()
+
+    if not user_message:
+        return jsonify({
+            "error": "Please enter a message."
+        }), 400
 
     if len(user_message) > 1000:
-        return jsonify({"error": "Message is too long"}), 400
+        return jsonify({
+            "error": "Message is too long. Keep it under 1000 characters."
+        }), 400
 
-    bot_response = get_response(user_message)
+
+    # Read recent conversation history
+
+    raw_history = data.get("history", [])
+
+    if not isinstance(raw_history, list):
+        raw_history = []
+
+    history = []
+
+    for item in raw_history[-12:]:
+
+        if not isinstance(item, dict):
+            continue
+
+        role = item.get("role")
+        content = item.get("content")
+
+        if role not in ("user", "assistant"):
+            continue
+
+        if not isinstance(content, str):
+            continue
+
+        history.append({
+            "role": role,
+            "content": content[:1000]
+        })
+
+
+    # Generate Hermione's response
+
+    bot_response = get_response(user_message, history)
 
     return jsonify({
         "response": bot_response
@@ -30,4 +81,9 @@ def chat():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+
+    app.run(
+        host="127.0.0.1",
+        port=5000,
+        debug=True
+    )

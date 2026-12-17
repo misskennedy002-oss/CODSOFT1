@@ -11,15 +11,21 @@ const sendButton = document.getElementById("send-button");
 
 const clearButton = document.getElementById("clear-chat");
 
+
+// Store recent conversation
+
+let conversationHistory = [];
+
 let isThinking = false;
 
 
-// Initial welcome message
+// Initial welcome screen
 
 function showWelcomeMessage() {
 
     chatArea.innerHTML = `
         <div class="welcome-message">
+
             <div class="welcome-icon">✧</div>
 
             <h2>Welcome to my world!</h2>
@@ -30,12 +36,13 @@ function showWelcomeMessage() {
             </p>
 
             <span>Knowledge is always worth pursuing.</span>
+
         </div>
     `;
 }
 
 
-// Remove welcome screen when conversation begins
+// Remove welcome screen
 
 function removeWelcomeMessage() {
 
@@ -63,6 +70,7 @@ function addMessage(message, sender) {
 
     const text = document.createElement("p");
 
+
     if (sender === "user") {
 
         messageDiv.classList.add("user-message");
@@ -76,7 +84,8 @@ function addMessage(message, sender) {
         label.textContent = "HERMIONE";
     }
 
-    // textContent prevents user input from being treated as HTML
+
+    // Display text safely
 
     text.textContent = message;
 
@@ -90,17 +99,15 @@ function addMessage(message, sender) {
 }
 
 
-// Show thinking animation
+// Show typing animation
 
 function showTyping() {
 
     typingIndicator.classList.add("active");
-
-    chatArea.scrollTop = chatArea.scrollHeight;
 }
 
 
-// Hide thinking animation
+// Hide typing animation
 
 function hideTyping() {
 
@@ -108,7 +115,7 @@ function hideTyping() {
 }
 
 
-// Send message to backend
+// Send message to Flask
 
 async function sendMessage(message) {
 
@@ -122,9 +129,23 @@ async function sendMessage(message) {
 
     userInput.disabled = true;
 
+
+    // Save earlier messages before adding the new one
+
+    const previousHistory = conversationHistory.slice(-12);
+
+    // Add current user message to local history
+
+    conversationHistory.push({
+        role: "user",
+        content: message
+    });
+
+
     addMessage(message, "user");
 
     showTyping();
+
 
     try {
 
@@ -137,7 +158,11 @@ async function sendMessage(message) {
             },
 
             body: JSON.stringify({
-                message: message
+
+                message: message,
+
+                history: previousHistory
+
             })
 
         });
@@ -145,27 +170,49 @@ async function sendMessage(message) {
 
         const data = await response.json();
 
+
         if (!response.ok) {
-            throw new Error(data.error || "Something went wrong.");
+
+            throw new Error(
+                data.error || "Something went wrong."
+            );
         }
 
-        // Small delay for the thinking effect
 
-        await new Promise(resolve => setTimeout(resolve, 450));
+        // Simulate a short thinking delay
+
+        await new Promise(resolve => setTimeout(resolve, 500));
+
 
         hideTyping();
 
         addMessage(data.response, "bot");
 
 
+        // Save Hermione's response
+
+        conversationHistory.push({
+
+            role: "assistant",
+
+            content: data.response
+
+        });
+
+
+        // Keep only recent messages
+
+        conversationHistory = conversationHistory.slice(-12);
+
+
     } catch (error) {
 
         hideTyping();
 
-        addMessage(
-            "I'm having trouble connecting to the server. Please try again.",
-            "bot"
-        );
+        const errorMessage =
+            "I'm having trouble connecting to the server. Please try again.";
+
+        addMessage(errorMessage, "bot");
 
         console.error("Chat error:", error);
 
@@ -184,7 +231,7 @@ async function sendMessage(message) {
 }
 
 
-// Handle form submission
+// Handle user submission
 
 chatForm.addEventListener("submit", function(event) {
 
@@ -205,6 +252,8 @@ chatForm.addEventListener("submit", function(event) {
 clearButton.addEventListener("click", function() {
 
     if (isThinking) return;
+
+    conversationHistory = [];
 
     showWelcomeMessage();
 
