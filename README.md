@@ -64,7 +64,7 @@ git clone https://github.com/misskennedy002-oss/CODSOFT1
 ### 2. Navigate to the project directory
 
 ```bash
-cd cd Hermione_Chatbot
+cd Hermione_Chatbot
 ```
 
 ### 3. Create a virtual environment
