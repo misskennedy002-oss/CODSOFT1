@@ -31,20 +31,26 @@ Built using Python, Flask, HTML, CSS and JavaScript, this project demonstrates b
 
 ```text
 Hermione_Chatbot/
+│
 ├── app.py
 ├── chatbot.py
 ├── requirements.txt
 ├── README.md
 ├── LICENSE
 ├── .gitignore
+│
 ├── templates/
 │   └── index.html
+│
 └── static/
     ├── css/
     │   └── style.css
+    │
     ├── js/
     │   └── script.js
+    │
     └── images/
+        └── hermione-bg.png
 ```
 
 ## 🚀 Installation and Setup
@@ -52,13 +58,13 @@ Hermione_Chatbot/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/Hermione-Rule-Based-Chatbot.git
+git clone https://github.com/misskennedy002-oss/CODSOFT1
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd Hermione-Rule-Based-Chatbot
+cd cd Hermione_Chatbot
 ```
 
 ### 3. Create a virtual environment
