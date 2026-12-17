@@ -441,3 +441,65 @@ body {
         padding: 12px 15px;
     }
 }
+
+
+/* ===== Hogwarts Magical Background ===== */
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    background-image:
+        linear-gradient(
+            rgba(19, 10, 32, 0.30),
+            rgba(19, 10, 32, 0.48)
+        ),
+        url("../images/hermione-bg.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* Keep the chat panel readable */
+.chat-container,
+.chat-wrapper,
+#chat-container {
+    background: rgba(25, 15, 38, 0.90);
+    border: 1px solid rgba(217, 173, 101, 0.45);
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Chat messages */
+.user-message {
+    background: #7545A6;
+    color: #ffffff;
+}
+
+.bot-message {
+    background: #F5EBDD;
+    color: #28182F;
+}
+
+/* Message labels */
+.message-label {
+    color: #E5C58D;
+}
+
+/* Input area */
+#user-input {
+    background: #F5EBDD;
+    color: #28182F;
+    border: 1px solid #D9AD65;
+}
+
+#user-input::placeholder {
+    color: #74677A;
+}
+
+/* Buttons */
+button {
+    cursor: pointer;
+}
